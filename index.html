@@ -1,283 +1,457 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PhoneInfo - دليل الهواتف (2018 - 2027)</title>
+  <title>PhonesInof</title>
   <style>
     :root {
-      --bg: #0b1120;
-      --card: #131c31;
-      --card-hover: #1c2947;
+      --bg: #080f1e;
+      --surface: #111c33;
+      --surface-hover: #1a2a4a;
       --accent: #38bdf8;
-      --text: #f1f5f9;
+      --text: #ffffff;
       --muted: #94a3b8;
-      --border: #1e293b;
+      --border: #1e2d4a;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding: 16px; min-height: 100vh; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 40px;
+    }
 
-    header { text-align: center; margin-bottom: 20px; }
-    header h1 { font-size: 1.5rem; color: var(--accent); margin-bottom: 6px; }
-    header p { font-size: 0.9rem; color: var(--muted); }
+    /* الهيدر المقوس مثل الصورة */
+    .header {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 18px 26px;
+      border-bottom: 2px solid rgba(56, 189, 248, 0.55);
+      border-radius: 0 0 50% 50% / 0 0 28px 28px;
+      background: radial-gradient(circle at 50% 0%, #102447 0%, #080f1e 75%);
+      margin-bottom: 20px;
+    }
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid #2b3f66;
+      background: rgba(17, 28, 51, 0.85);
+      color: #fff;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .icon-btn:active { transform: scale(0.95); }
+    .logo {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #fff;
+      cursor: pointer;
+    }
 
-    /* أزرار الشركات */
-    .brands-grid {
+    /* شريط البحث (يظهر عند الضغط على أيقونة البحث) */
+    .search-wrap {
+      display: none;
+      max-width: 600px;
+      margin: 0 auto 16px;
+      padding: 0 16px;
+    }
+    .search-wrap.open { display: block; }
+    .search-wrap input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: #fff;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .search-wrap input:focus { border-color: var(--accent); }
+
+    /* التبويبات: NEWS | HOME | COMPARE */
+    .tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      max-width: 700px;
+      max-width: 600px;
+      margin: 0 auto 22px;
+      padding: 0 16px;
+    }
+    .tab-btn {
+      background: #1a243b;
+      color: #cbd5e1;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 6px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #080f1e;
+    }
+
+    /* شبكة الـ 11 شركة بنفس ترتيب الصورة */
+    .brands-wrap {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+    .brands-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .brands-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      max-width: 68%;
       margin: 0 auto 20px;
     }
-    .brand-btn {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 8px;
-      font-weight: 700;
-      font-size: 0.9rem;
+    .brand-card {
+      background: var(--surface);
+      border: 1px solid #1e2d4a;
+      border-radius: 16px;
+      height: 92px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
       cursor: pointer;
       transition: 0.2s;
       text-align: center;
+      padding: 8px;
     }
-    .brand-btn:hover { background: var(--card-hover); }
-    .brand-btn.active {
-      background: var(--accent);
-      color: #0b1120;
+    .brand-card:hover { background: var(--surface-hover); }
+    .brand-card.active {
       border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+      color: var(--accent);
     }
 
-    /* شريط البحث */
-    .search-box {
-      max-width: 700px;
+    /* شريط المعلومات وزر الرجوع */
+    .results-bar {
+      max-width: 900px;
       margin: 0 auto 14px;
+      padding: 0 16px;
       display: flex;
-      gap: 10px;
-    }
-    .search-box input {
-      flex: 1;
-      padding: 12px 16px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-size: 1rem;
-      outline: none;
-    }
-    .search-box input:focus { border-color: var(--accent); }
-
-    .status {
-      text-align: center;
+      align-items: center;
+      justify-content: space-between;
       color: var(--muted);
-      margin-bottom: 16px;
       font-size: 0.9rem;
     }
+    .back-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
 
-    /* شبكة عرض الهواتف */
+    /* شبكة الهواتف */
     .phones-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 14px;
-      max-width: 1100px;
+      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+      gap: 12px;
+      max-width: 900px;
       margin: 0 auto;
+      padding: 0 16px;
     }
     .phone-card {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 14px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      transition: 0.2s;
     }
-    .phone-card:hover { transform: translateY(-2px); border-color: var(--accent); }
     .phone-card img {
-      width: 120px;
-      height: 150px;
+      width: 100px;
+      height: 125px;
       object-fit: contain;
-      margin-bottom: 10px;
       background: #fff;
       border-radius: 8px;
       padding: 6px;
+      margin-bottom: 10px;
     }
-    .phone-card h3 { font-size: 1rem; margin-bottom: 6px; color: var(--text); }
-    .phone-meta { font-size: 0.8rem; color: var(--accent); margin-bottom: 8px; }
-    .phone-specs {
+    .phone-card h3 {
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+      color: #fff;
+    }
+    .phone-year {
       font-size: 0.78rem;
-      color: var(--muted);
-      text-align: right;
-      width: 100%;
-      line-height: 1.5;
-      border-top: 1px solid var(--border);
-      padding-top: 8px;
-      margin-top: auto;
+      color: var(--accent);
+      margin-bottom: 6px;
+      font-weight: 600;
     }
-    .phone-specs div { margin-bottom: 3px; }
-    .phone-specs strong { color: var(--text); }
+    .phone-meta {
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .placeholder-box {
+      max-width: 600px;
+      margin: 30px auto;
+      padding: 24px;
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
 
-  <header>
-    <h1>دليل الهواتف الشامل</h1>
-    <p>الشركات المختارة (2018 - 2027)</p>
+  <!-- الهيدر -->
+  <header class="header">
+    <button class="icon-btn" id="menuBtn" title="Menu">☰</button>
+    <div class="logo" id="logoBtn">PhonesInof</div>
+    <button class="icon-btn" id="searchToggleBtn" title="Search">🔍</button>
   </header>
 
-  <div class="brands-grid" id="brandsContainer"></div>
-
-  <div class="search-box">
-    <input type="text" id="searchInput" placeholder="ابحث عن اسم هاتف (مثال: S24, iPhone 15, Note 13)..." />
+  <!-- البحث -->
+  <div class="search-wrap" id="searchWrap">
+    <input type="text" id="searchInput" placeholder="Search phone model (e.g. S24, iPhone 15, Oppo)..." />
   </div>
 
-  <div class="status" id="statusText">جاري تحميل قاعدة البيانات...</div>
+  <!-- التبويبات -->
+  <div class="tabs">
+    <button class="tab-btn" data-tab="news">NEWS</button>
+    <button class="tab-btn active" data-tab="home">HOME</button>
+    <button class="tab-btn" data-tab="compare">COMPARE</button>
+  </div>
 
-  <div class="phones-grid" id="phonesContainer"></div>
+  <!-- قسم HOME -->
+  <section id="homeSection">
+    <div class="brands-wrap" id="brandsSection">
+      <div class="brands-row-3">
+        <button class="brand-card" data-brand="SAMSUNG">SAMSUNG</button>
+        <button class="brand-card" data-brand="APPLE">APPLE</button>
+        <button class="brand-card" data-brand="HUAWEI">HUAWEI</button>
+      </div>
+      <div class="brands-row-3">
+        <button class="brand-card" data-brand="XIAOMI">XIAOMI</button>
+        <button class="brand-card" data-brand="SONY">SONY</button>
+        <button class="brand-card" data-brand="HONOR">HONOR</button>
+      </div>
+      <div class="brands-row-3">
+        <button class="brand-card" data-brand="ONEPLUS">ONEPLUS</button>
+        <button class="brand-card" data-brand="MOTOROLA">MOTOROLA</button>
+        <button class="brand-card" data-brand="OPPO">OPPO</button>
+      </div>
+      <div class="brands-row-2">
+        <button class="brand-card" data-brand="GOOGLE">GOOGLE</button>
+        <button class="brand-card" data-brand="VIVO">VIVO</button>
+      </div>
+    </div>
+
+    <div class="results-bar" id="resultsBar" style="display:none;">
+      <span id="statusText">Loading...</span>
+      <button class="back-btn" id="backToBrands">← All Brands</button>
+    </div>
+
+    <div class="phones-grid" id="phonesContainer"></div>
+  </section>
+
+  <!-- قسم NEWS -->
+  <section id="newsSection" style="display:none;">
+    <div class="placeholder-box">Latest smartphone news (Coming soon).</div>
+  </section>
+
+  <!-- قسم COMPARE -->
+  <section id="compareSection" style="display:none;">
+    <div class="placeholder-box">Compare tool (Coming soon).</div>
+  </section>
 
   <script>
-    // الشركات الـ 11 المطلوبة فقط
     const ALLOWED_BRANDS = [
       'SAMSUNG', 'APPLE', 'HUAWEI', 'XIAOMI', 'SONY',
       'HONOR', 'ONEPLUS', 'MOTOROLA', 'OPPO', 'GOOGLE', 'VIVO'
     ];
 
     let allPhones = [];
-    let selectedBrand = 'ALL';
+    let selectedBrand = null;
 
-    const brandsContainer = document.getElementById('brandsContainer');
+    const brandsSection = document.getElementById('brandsSection');
+    const resultsBar = document.getElementById('resultsBar');
     const phonesContainer = document.getElementById('phonesContainer');
-    const searchInput = document.getElementById('searchInput');
     const statusText = document.getElementById('statusText');
+    const searchWrap = document.getElementById('searchWrap');
+    const searchInput = document.getElementById('searchInput');
 
-    // استخراج السنة من أي حقل متوفر في JSON
-    function getReleaseYear(device) {
-      const text = JSON.stringify(device);
-      // البحث عن سنة بين 2018 و 2027 داخل حقول التاريخ الشائعة أولاً
-      const candidates = [
-        device.year,
-        device.release_year,
-        device.announced,
-        device.released,
-        device.Launch?.Announced,
-        device.Launch?.Status
-      ].filter(Boolean).join(' ');
+    // فتح/إغلاق البحث
+    document.getElementById('searchToggleBtn').onclick = () => {
+      searchWrap.classList.toggle('open');
+      if (searchWrap.classList.contains('open')) searchInput.focus();
+    };
 
-      const match = candidates.match(/\b(201[89]|202[0-7])\b/);
-      if (match) return parseInt(match[1], 10);
+    // الرجوع لقائمة الشركات
+    function showHomeBrands() {
+      selectedBrand = null;
+      searchInput.value = '';
+      brandsSection.style.display = 'block';
+      resultsBar.style.display = 'none';
+      phonesContainer.innerHTML = '';
+      document.querySelectorAll('.brand-card').forEach(b => b.classList.remove('active'));
+    }
+    document.getElementById('backToBrands').onclick = showHomeBrands;
+    document.getElementById('logoBtn').onclick = showHomeBrands;
+    document.getElementById('menuBtn').onclick = showHomeBrands;
 
-      // إذا لم نجد في الحقول المباشرة، نبحث في كامل الكائن
-      const fallback = text.match(/\b(201[89]|202[0-7])\b/);
-      return fallback ? parseInt(fallback[1], 10) : null;
+    // التبديل بين التبويبات
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.tab-btn').forEach(t => t.classList.remove('active'));
+        btn.classList.add('active');
+        const tab = btn.dataset.tab;
+        document.getElementById('homeSection').style.display = tab === 'home' ? 'block' : 'none';
+        document.getElementById('newsSection').style.display = tab === 'news' ? 'block' : 'none';
+        document.getElementById('compareSection').style.display = tab === 'compare' ? 'block' : 'none';
+      };
+    });
+
+    // الضغط على شركة
+    document.querySelectorAll('.brand-card').forEach(card => {
+      card.onclick = () => {
+        selectedBrand = card.dataset.brand;
+        document.querySelectorAll('.brand-card').forEach(b => b.classList.remove('active'));
+        card.classList.add('active');
+        brandsSection.style.display = 'none';
+        resultsBar.style.display = 'flex';
+        renderPhones();
+      };
+    });
+
+    // البحث المباشر
+    searchInput.addEventListener('input', () => {
+      if (searchInput.value.trim().length > 0) {
+        brandsSection.style.display = 'none';
+        resultsBar.style.display = 'flex';
+      } else if (!selectedBrand) {
+        showHomeBrands();
+        return;
+      }
+      renderPhones();
+    });
+
+    // استخراج كل الأجهزة من أي هيكل لملف devices.json
+    function flattenDevices(data) {
+      if (Array.isArray(data)) return data;
+      const out = [];
+      for (const [key, val] of Object.entries(data)) {
+        if (Array.isArray(val)) {
+          val.forEach(item => {
+            if (item && typeof item === 'object') {
+              out.push({ _parentKey: key, ...item });
+            }
+          });
+        } else if (val && typeof val === 'object') {
+          out.push({ _parentKey: key, ...val });
+        }
+      }
+      return out;
     }
 
-    // استخراج اسم الشركة
-    function getBrand(device) {
-      const raw = (device.brand || device.company || device.make || device.name || '').toString().toUpperCase();
+    function detectBrand(d) {
+      const text = [
+        d.brand, d.company, d.make, d.vendor, d._parentKey, d.name, d.model, d.title
+      ].filter(Boolean).join(' ').toUpperCase();
       for (const b of ALLOWED_BRANDS) {
-        if (raw.includes(b)) return b;
+        if (text.includes(b)) return b;
       }
       return null;
     }
 
-    // إنشاء أزرار الشركات
-    function renderBrandButtons() {
-      brandsContainer.innerHTML = '';
-
-      const allBtn = document.createElement('button');
-      allBtn.className = 'brand-btn active';
-      allBtn.textContent = 'الكل';
-      allBtn.onclick = () => selectBrand('ALL', allBtn);
-      brandsContainer.appendChild(allBtn);
-
-      ALLOWED_BRANDS.forEach(brand => {
-        const btn = document.createElement('button');
-        btn.className = 'brand-btn';
-        btn.textContent = brand;
-        btn.onclick = () => selectBrand(brand, btn);
-        brandsContainer.appendChild(btn);
-      });
+    function detectYear(d) {
+      const str = JSON.stringify(d);
+      const match = str.match(/\b(201[89]|202[0-7])\b/);
+      return match ? parseInt(match[1], 10) : null;
     }
 
-    function selectBrand(brand, btnEl) {
-      selectedBrand = brand;
-      document.querySelectorAll('.brand-btn').forEach(b => b.classList.remove('active'));
-      btnEl.classList.add('active');
-      renderPhones();
-    }
-
-    // عرض الهواتف المفلترة
     function renderPhones() {
-      const query = searchInput.value.trim().toLowerCase();
-
-      const filtered = allPhones.filter(item => {
-        const matchBrand = selectedBrand === 'ALL' || item._brand === selectedBrand;
-        const matchQuery = !query || item._name.toLowerCase().includes(query);
-        return matchBrand && matchQuery;
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = allPhones.filter(p => {
+        const matchBrand = !selectedBrand || p._brand === selectedBrand;
+        const matchQ = !q || p._name.toLowerCase().includes(q) || p._brand.toLowerCase().includes(q);
+        return matchBrand && matchQ;
       });
 
-      statusText.textContent = `تم العثور على ${filtered.length} هاتف`;
+      statusText.textContent = `${selectedBrand || 'Search'}: ${filtered.length} phones`;
       phonesContainer.innerHTML = '';
 
       if (filtered.length === 0) {
-        phonesContainer.innerHTML = '<p style="grid-column: 1/-1; text-align:center; color:#94a3b8;">لا توجد هواتف مطابقة.</p>';
+        phonesContainer.innerHTML = `<div class="placeholder-box" style="grid-column:1/-1;">No phones found.</div>`;
         return;
       }
 
-      // نعرض أول 120 نتيجة لسرعة التصفح على الهاتف
-      filtered.slice(0, 120).forEach(p => {
-        const card = document.createElement('div');
-        card.className = 'phone-card';
-        card.innerHTML = `
+      filtered.slice(0, 100).forEach(p => {
+        const el = document.createElement('div');
+        el.className = 'phone-card';
+        el.innerHTML = `
           ${p._img ? `<img src="${p._img}" alt="${p._name}" loading="lazy" />` : ''}
           <h3>${p._name}</h3>
-          <div class="phone-meta">${p._brand} • ${p._year}</div>
-          <div class="phone-specs">
-            ${p._chipset ? `<div><strong>المعالج:</strong> ${p._chipset}</div>` : ''}
-            ${p._display ? `<div><strong>الشاشة:</strong> ${p._display}</div>` : ''}
-            ${p._battery ? `<div><strong>البطارية:</strong> ${p._battery}</div>` : ''}
+          <div class="phone-year">${p._brand}${p._year ? ' • ' + p._year : ''}</div>
+          <div class="phone-meta">
+            ${p._chipset ? `<div>${p._chipset}</div>` : ''}
+            ${p._display ? `<div>${p._display}</div>` : ''}
           </div>
         `;
-        phonesContainer.appendChild(card);
+        phonesContainer.appendChild(el);
       });
     }
 
-    searchInput.addEventListener('input', renderPhones);
-
-    // تحميل ملف devices.json
+    // تحميل قاعدة البيانات
     fetch('devices.json')
-      .then(res => {
-        if (!res.ok) throw new Error('لم يتم العثور على devices.json');
-        return res.json();
+      .then(r => {
+        if (!r.ok) throw new Error('devices.json not found');
+        return r.json();
       })
-      .then(data => {
-        const list = Array.isArray(data) ? data : (data.devices || Object.values(data).flat());
-
-        allPhones = list.map(d => {
-          const brand = getBrand(d);
-          const year = getReleaseYear(d);
-          if (!brand || !year || year < 2018 || year > 2027) return null;
+      .then(raw => {
+        const items = flattenDevices(raw);
+        allPhones = items.map(d => {
+          const brand = detectBrand(d);
+          if (!brand) return null;
+          const year = detectYear(d);
+          // إذا وُجدت سنة، نتأكد أنها بين 2018 و 2027
+          if (year && (year < 2018 || year > 2027)) return null;
 
           return {
             _brand: brand,
             _year: year,
-            _name: d.name || d.model || d.device_name || 'هاتف غير معروف',
-            _img: d.img || d.image || d.picture || '',
-            _chipset: d.chipset || d.Platform?.Chipset || '',
-            _display: d.display || d.Display?.Size || '',
-            _battery: d.battery || d.Battery?.Type || ''
+            _name: d.name || d.model || d.device_name || d.title || d._parentKey || 'Unknown',
+            _img: d.img || d.image || d.picture || d.thumbnail || '',
+            _chipset: d.chipset || (d.Platform && d.Platform.Chipset) || '',
+            _display: d.display || (d.Display && d.Display.Size) || ''
           };
         }).filter(Boolean);
 
-        // ترتيب من الأحدث للأقدم
-        allPhones.sort((a, b) => b._year - a._year);
-
-        renderBrandButtons();
-        renderPhones();
+        // ترتيب الأحدث أولاً
+        allPhones.sort((a, b) => (b._year || 0) - (a._year || 0));
       })
       .catch(err => {
-        statusText.textContent = 'خطأ في التحميل: ' + err.message;
+        statusText.textContent = 'Error: ' + err.message;
       });
   </script>
 </body>
