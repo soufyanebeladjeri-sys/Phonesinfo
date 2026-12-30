@@ -406,14 +406,21 @@
   body.phones-view .theme-row,
   body.phones-view .tabs {
     display: none !important;
+  }  /* إخفاء زر Light والتبويبات ومربعات الشركات عند عرض هواتف أي شركة */
+  body.phones-view .theme-row,
+  body.phones-view .tabs,
+  body.phones-view .brands-wrap,
+  body.phones-view #brandsSection {
+    display: none !important;
   }
-          /* التنسيق الصحيح والنهائي لمربعات الشركات */
+
+  /* التنسيق الصحيح والنهائي لمربعات الشركات */
   .brands-wrap {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 12px !important;
-    width: 100% !important;
-    box-sizing: border-box !important;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    box-sizing: border-box;
   }
 
   .brands-row-3 {
@@ -423,6 +430,16 @@
     width: 100% !important;
     box-sizing: border-box !important;
   }
+
+  .brands-row-2 {
+    display: grid !important;
+    grid-template-columns: repeat(2, calc((100% - 24px) / 3)) !important;
+    justify-content: center !important;
+    gap: 12px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
 
   .brand-card {
     width: 100% !important;
