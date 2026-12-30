@@ -402,7 +402,11 @@
     pointer-events: auto;
     margin: 10px 0 6px;
   }
-
+  /* إخفاء زر Light والتبويبات عند عرض هواتف أي شركة */
+  body.phones-view .theme-row,
+  body.phones-view .tabs {
+    display: none !important;
+  }
   </style>
 </head>
 <body>
@@ -659,6 +663,8 @@
         document.querySelectorAll('.brand-card').forEach(b => b.classList.remove('active'));
         card.classList.add('active');
         brandsSection.style.display = 'none';
+        document.body.classList.add('phones-view');
+
         resultsBar.style.display = 'flex';
         renderPhones();
       };
