@@ -625,10 +625,14 @@
         document.getElementById('homeSection').style.display = tab === 'home' ? 'block' : 'none';
         document.getElementById('newsSection').style.display = tab === 'news' ? 'block' : 'none';
         document.getElementById('compareSection').style.display = tab === 'compare' ? 'block' : 'none';
+              localStorage.setItem('activeTab', tab);
+
       };
     });
 
     document.querySelectorAll('.brand-card').forEach(card => {
+            localStorage.setItem('selectedBrand', selectedBrand);
+
       card.onclick = () => {
         selectedBrand = card.dataset.brand;
         document.querySelectorAll('.brand-card').forEach(b => b.classList.remove('active'));
@@ -770,6 +774,17 @@
       specsBtn.textContent = specTexts[currentLang] || specTexts.en;
 
       phoneModal.classList.add('open');
+    }
+    // استعادة آخر تبويب وشركة عند تحديث الصفحة
+    const savedTab = localStorage.getItem('activeTab');
+    if (savedTab) {
+      const tabBtn = document.querySelector(`.tab-btn[data-tab="${savedTab}"]`);
+      if (tabBtn) tabBtn.click();
+    }
+    const savedBrand = localStorage.getItem('selectedBrand');
+    if (savedBrand) {
+      const brandCard = document.querySelector(`.brand-card[data-brand="${savedBrand}"]`);
+      if (brandCard) brandCard.click();
     }
 
   </script>
