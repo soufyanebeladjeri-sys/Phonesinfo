@@ -607,6 +607,8 @@
 
     function showHomeBrands() {
       selectedBrand = null;
+        localStorage.removeItem('selectedBrand');
+
       searchInput.value = '';
       brandsSection.style.display = 'block';
       resultsBar.style.display = 'none';
