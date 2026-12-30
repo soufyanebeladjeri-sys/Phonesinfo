@@ -455,6 +455,22 @@
     box-sizing: border-box !important;
   }
 
+  /* تنسيق مربعات الشركات مع الشعارات */
+  .brand-card {
+    background-color: #ffffff !important;
+    padding: 14px !important;
+    overflow: hidden !important;
+  }
+
+  .brand-logo {
+    max-width: 85% !important;
+    max-height: 55% !important;
+    width: auto !important;
+    height: auto !important;
+    object-fit: contain !important;
+    display: block !important;
+    pointer-events: none !important;
+  }
 
   </style>
 </head>
@@ -486,26 +502,53 @@
 
     <section id="homeSection">
       <div class="brands-wrap" id="brandsSection">
-        <div class="brands-row-3">
-          <button class="brand-card" data-brand="SAMSUNG">SAMSUNG</button>
-          <button class="brand-card" data-brand="APPLE">APPLE</button>
-          <button class="brand-card" data-brand="HUAWEI">HUAWEI</button>
-        </div>
-        <div class="brands-row-3">
-          <button class="brand-card" data-brand="XIAOMI">XIAOMI</button>
-          <button class="brand-card" data-brand="SONY">SONY</button>
-          <button class="brand-card" data-brand="HONOR">HONOR</button>
-        </div>
-        <div class="brands-row-3">
-          <button class="brand-card" data-brand="ONEPLUS">ONEPLUS</button>
-          <button class="brand-card" data-brand="MOTOROLA">MOTOROLA</button>
-          <button class="brand-card" data-brand="OPPO">OPPO</button>
-        </div>
-        <div class="brands-row-2">
-          <button class="brand-card" data-brand="GOOGLE">GOOGLE</button>
-          <button class="brand-card" data-brand="VIVO">VIVO</button>
-        </div>
-      </div>
+  <div class="brands-row-3">
+    <button class="brand-card" data-brand="SAMSUNG">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/2/24/Samsung_Logo.svg" alt="SAMSUNG" class="brand-logo">
+    </button>
+    <button class="brand-card" data-brand="APPLE">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg" alt="APPLE" class="brand-logo">
+    </button>
+    <button class="brand-card" data-brand="HUAWEI">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Huawei_Standard_logo.svg" alt="HUAWEI" class="brand-logo">
+    </button>
+  </div>
+
+  <div class="brands-row-3">
+    <button class="brand-card" data-brand="XIAOMI">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/a/ae/Xiaomi_logo_%282021-%29.svg" alt="XIAOMI" class="brand-logo">
+    </button>
+    <button class="brand-card" data-brand="SONY">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/c/ca/Sony_logo.svg" alt="SONY" class="brand-logo">
+    </button>
+    <button class="brand-card" data-brand="HONOR">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/e/e5/Honor_logo.svg" alt="HONOR" class="brand-logo">
+    </button>
+  </div>
+
+  <div class="brands-row-3">
+    <button class="brand-card" data-brand="ONEPLUS">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/f/f8/OnePlus_logo.svg" alt="ONEPLUS" class="brand-logo">
+    </button>
+    <button class="brand-card" data-brand="MOTOROLA">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/e/e5/Motorola_logo.svg" alt="MOTOROLA" class="brand-logo">
+    </button>
+    <button class="brand-card" data-brand="OPPO">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/b/b8/OPPO_Logo.svg" alt="OPPO" class="brand-logo">
+    </button>
+  </div>
+
+  <div class="brands-row-2">
+    <button class="brand-card" data-brand="GOOGLE">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="GOOGLE" class="brand-logo">
+    </button>
+    <button class="brand-card" data-brand="VIVO">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/1/13/Vivo_logo_2019.svg" alt="VIVO" class="brand-logo">
+    </button>
+  </div>
+</div>
+
+        
 
       <div class="results-bar" id="resultsBar" style="display:none;">
         <span id="statusText">Loading...</span>
