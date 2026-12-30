@@ -407,6 +407,32 @@
   body.phones-view .tabs {
     display: none !important;
   }
+      /* ضبط حجم مربعات الشركات لتكون 3 أعمدة متساوية تماماً */
+  .brands-grid,
+  #brandsSection .brands-grid,
+  .brands-container {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 12px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .brand-card {
+    width: 100% !important;
+    min-width: 0 !important;
+    aspect-ratio: 1 / 1; /* أو height: 95px; */
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    padding: 8px 4px !important;
+    box-sizing: border-box !important;
+    border-radius: 16px !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+  }
+
   </style>
 </head>
 <body>
