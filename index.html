@@ -464,3 +464,176 @@
         themeLabel.textContent = t.dark;
       } else {
         themeIcon.textContent = '☀️';
+                themeLabel.textContent = t.light;
+      }
+    }
+
+    function applyLang(lang) {
+      currentLang = I18N[lang] ? lang : 'en';
+      localStorage.setItem('phonesinfo_lang', currentLang);
+      const t = I18N[currentLang];
+
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = t.dir;
+
+      document.getElementById('tabNews').textContent = t.news;
+      document.getElementById('tabHome').textContent = t.home;
+      document.getElementById('tabCompare').textContent = t.compare;
+      searchInput.placeholder = t.searchPlaceholder;
+      document.getElementById('backToBrands').textContent = t.back;
+      document.getElementById('newsPlaceholder').textContent = t.newsSoon;
+      document.getElementById('comparePlaceholder').textContent = t.compareSoon;
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === currentLang);
+      });
+
+      applyTheme(currentTheme);
+      if (selectedBrand || searchInput.value.trim()) renderPhones();
+    }
+
+    themeBtn.onclick = () => {
+      applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+    };
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.onclick = () => applyLang(btn.dataset.lang);
+    });
+
+    document.getElementById('searchToggleBtn').onclick = () => {
+      searchWrap.classList.toggle('open');
+      if (searchWrap.classList.contains('open')) searchInput.focus();
+    };
+
+    function showHomeBrands() {
+      selectedBrand = null;
+      searchInput.value = '';
+      brandsSection.style.display = 'block';
+      resultsBar.style.display = 'none';
+      phonesContainer.innerHTML = '';
+      document.querySelectorAll('.brand-card').forEach(b => b.classList.remove('active'));
+    }
+    document.getElementById('backToBrands').onclick = showHomeBrands;
+    document.getElementById('logoBtn').onclick = showHomeBrands;
+    document.getElementById('menuBtn').onclick = showHomeBrands;
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.tab-btn').forEach(t => t.classList.remove('active'));
+        btn.classList.add('active');
+        const tab = btn.dataset.tab;
+        document.getElementById('homeSection').style.display = tab === 'home' ? 'block' : 'none';
+        document.getElementById('newsSection').style.display = tab === 'news' ? 'block' : 'none';
+        document.getElementById('compareSection').style.display = tab === 'compare' ? 'block' : 'none';
+      };
+    });
+
+    document.querySelectorAll('.brand-card').forEach(card => {
+      card.onclick = () => {
+        selectedBrand = card.dataset.brand;
+        document.querySelectorAll('.brand-card').forEach(b => b.classList.remove('active'));
+        card.classList.add('active');
+        brandsSection.style.display = 'none';
+        resultsBar.style.display = 'flex';
+        renderPhones();
+      };
+    });
+
+    searchInput.addEventListener('input', () => {
+      if (searchInput.value.trim().length > 0) {
+        brandsSection.style.display = 'none';
+        resultsBar.style.display = 'flex';
+      } else if (!selectedBrand) {
+        showHomeBrands();
+        return;
+      }
+      renderPhones();
+    });
+
+    function extractYear(modelName) {
+      const m = (modelName || '').match(/\b(201[89]|202[0-7])\b/);
+      return m ? parseInt(m[1], 10) : null;
+    }
+
+    function renderPhones() {
+      const t = I18N[currentLang];
+      if (!dataLoaded) {
+        statusText.textContent = t.loading;
+        return;
+      }
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = allPhones.filter(p => {
+        const matchBrand = !selectedBrand || p.brand === selectedBrand;
+        const matchQ = !q || p.model.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q);
+        return matchBrand && matchQ;
+      });
+
+      statusText.textContent = `${selectedBrand || t.search}: ${filtered.length} ${t.phones}`;
+      phonesContainer.innerHTML = '';
+
+      if (filtered.length === 0) {
+        phonesContainer.innerHTML = `<div class="placeholder-box" style="grid-column:1/-1;">${t.noPhones}</div>`;
+        return;
+      }
+
+      filtered.slice(0, 120).forEach(p => {
+        const el = document.createElement('div');
+        el.className = 'phone-card';
+        if (p.url) {
+          el.style.cursor = 'pointer';
+          el.onclick = () => window.open(p.url, '_blank', 'noopener');
+        }
+        el.innerHTML = `
+          ${p.image ? `<img src="${p.image}" alt="${p.model}" loading="lazy" />` : ''}
+          <h3>${p.model}</h3>
+          <div class="phone-year">${p.brand}${p.year ? ' • ' + p.year : ''}</div>
+          ${p.url ? `<a class="specs-link" href="${p.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${t.viewSpecs}</a>` : ''}
+        `;
+        phonesContainer.appendChild(el);
+      });
+    }
+
+    applyLang(currentLang);
+
+    fetch('devices.json')
+      .then(r => {
+        if (!r.ok) throw new Error('devices.json not found');
+        return r.json();
+      })
+      .then(raw => {
+        let rows = [];
+        if (Array.isArray(raw)) {
+          const tableObj = raw.find(item => item && item.type === 'table' && Array.isArray(item.data));
+          rows = tableObj ? tableObj.data : raw;
+        } else if (raw && Array.isArray(raw.data)) {
+          rows = raw.data;
+        }
+
+        allPhones = rows.map(d => {
+          const brand = (d.brand || '').toString().trim().toUpperCase();
+          if (!ALLOWED_BRANDS.includes(brand)) return null;
+
+          const model = (d.model || '').toString().trim();
+          const year = extractYear(model);
+          const oldYear = model.match(/\b(19\d\d|200\d|201[0-7])\b/);
+          if (oldYear) return null;
+
+          return {
+            brand,
+            model,
+            year,
+            image: d.model_image || '',
+            url: d.model_url || ''
+          };
+        }).filter(Boolean);
+
+        dataLoaded = true;
+        if (selectedBrand || searchInput.value.trim()) renderPhones();
+      })
+      .catch(err => {
+        statusText.textContent = 'Error: ' + err.message;
+      });
+  </script>
+</body>
+</html>
+
