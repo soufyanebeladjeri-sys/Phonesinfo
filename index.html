@@ -475,6 +475,23 @@
     max-width: 90% !important;
     max-height: 75% !important;
   }
+  /* توحيد عرض مربعي GOOGLE و VIVO مع باقي الشركات */
+  .brands-row-2 {
+    display: flex !important;
+    justify-content: center !important;
+    gap: 12px !important;
+    width: 100% !important;
+  }
+
+  .brands-row-2 .brand-card {
+    width: calc((100% - 24px) / 3) !important;
+    flex: 0 0 calc((100% - 24px) / 3) !important;
+  }
+  .brand-card[data-brand="SAMSUNG"] .brand-logo,
+  .brand-card[data-brand="HONOR"] .brand-logo {
+    max-width: 92% !important;
+    max-height: 70% !important;
+  }
 
   </style>
 </head>
