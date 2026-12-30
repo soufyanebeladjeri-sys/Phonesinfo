@@ -300,6 +300,73 @@
       margin: 0 6px;
       opacity: 0.6;
     }
+        /* نافذة مواصفات الهاتف داخل الموقع */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 420px;
+      padding: 20px;
+      text-align: center;
+      position: relative;
+      color: var(--text);
+    }
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--tab-bg);
+      color: var(--text);
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .modal-card img {
+      width: 130px;
+      height: 165px;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 12px;
+      padding: 8px;
+      margin: 8px auto 14px;
+    }
+    .modal-card h2 { font-size: 1.2rem; margin-bottom: 6px; }
+    .modal-sub { color: var(--accent); font-weight: 700; font-size: 0.9rem; margin-bottom: 18px; }
+    .modal-actions { display: flex; flex-direction: column; gap: 10px; }
+    .btn-buy {
+      background: #f97316;
+      color: #fff;
+      padding: 12px;
+      border-radius: 12px;
+      font-weight: 800;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    .btn-specs {
+      background: var(--tab-bg);
+      color: var(--accent);
+      padding: 11px;
+      border-radius: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
   </style>
 </head>
 <body>
@@ -377,6 +444,19 @@
     <span class="lang-dot">.</span>
     <button class="lang-btn" data-lang="es">Español</button>
   </footer>
+  <!-- نافذة تفاصيل الهاتف -->
+  <div class="modal-overlay" id="phoneModal">
+    <div class="modal-card">
+      <button class="modal-close" id="closeModal">✕</button>
+      <img id="modalImg" src="" alt="" />
+      <h2 id="modalTitle"></h2>
+      <div class="modal-sub" id="modalSub"></div>
+      <div class="modal-actions">
+        <a class="btn-buy" id="modalBuyBtn" href="#" target="_blank" rel="noopener">🛒 Buy at Best Price</a>
+        <a class="btn-specs" id="modalSpecsBtn" href="#" target="_blank" rel="noopener">View Full Specs</a>
+      </div>
+    </div>
+  </div>
 
   <script>
     const ALLOWED_BRANDS = [
@@ -580,6 +660,9 @@
       filtered.slice(0, 120).forEach(p => {
         const el = document.createElement('div');
         el.className = 'phone-card';
+                el.style.cursor = 'pointer';
+        el.onclick = () => openPhoneModal(p);
+
         el.innerHTML = `
           ${p.image ? `<img src="${p.image}" alt="${p.model}" loading="lazy" />` : ''}
           <h3>${p.model}</h3>
@@ -632,6 +715,45 @@
       .catch(err => {
         statusText.textContent = 'Error: ' + err.message;
       });
+        // فتح وإغلاق نافذة مواصفات الهاتف
+    const phoneModal = document.getElementById('phoneModal');
+    document.getElementById('closeModal').onclick = () => phoneModal.classList.remove('open');
+    phoneModal.onclick = (e) => {
+      if (e.target === phoneModal) phoneModal.classList.remove('open');
+    };
+
+    function openPhoneModal(p) {
+      document.getElementById('modalImg').src = p.image || '';
+      document.getElementById('modalTitle').textContent = p.model;
+      document.getElementById('modalSub').textContent = `${p.brand}${p.year ? ' • ' + p.year : ''}`;
+
+      const query = encodeURIComponent(`${p.brand} ${p.model}`);
+      document.getElementById('modalBuyBtn').href = `https://www.aliexpress.com/wholesale?SearchText=${query}`;
+
+      const specsBtn = document.getElementById('modalSpecsBtn');
+      if (p.url) {
+        specsBtn.style.display = 'block';
+        specsBtn.href = p.url;
+      } else {
+        specsBtn.style.display = 'none';
+      }
+
+      const buyTexts = {
+        en: '🛒 Buy at Best Price',
+        ar: '🛒 شراء بأفضل سعر',
+        es: '🛒 Comprar al mejor precio'
+      };
+      const specTexts = {
+        en: 'View Full Specs',
+        ar: 'عرض المواصفات الكاملة',
+        es: 'Ver ficha completa'
+      };
+      document.getElementById('modalBuyBtn').textContent = buyTexts[currentLang] || buyTexts.en;
+      specsBtn.textContent = specTexts[currentLang] || specTexts.en;
+
+      phoneModal.classList.add('open');
+    }
+
   </script>
 </body>
 </html>
