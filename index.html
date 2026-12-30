@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PhonesInfo</title>
+  <title>Phonesinfo</title>
   <style>
     :root {
       --bg: #080f1e;
@@ -13,13 +13,41 @@
       --text: #ffffff;
       --muted: #94a3b8;
       --border: #1e2d4a;
+      --tab-bg: #1a243b;
+      --tab-text: #cbd5e1;
+      --header-bg: radial-gradient(circle at 50% 0%, #102447 0%, #080f1e 75%);
+      --icon-bg: rgba(17, 28, 51, 0.85);
+      --icon-border: #2b3f66;
     }
+
+    body.light {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-hover: #e2e8f0;
+      --accent: #0284c7;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --tab-bg: #e2e8f0;
+      --tab-text: #334155;
+      --header-bg: radial-gradient(circle at 50% 0%, #e0f2fe 0%, #f1f5f9 80%);
+      --icon-bg: #ffffff;
+      --icon-border: #cbd5e1;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body {
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 40px;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    .main-content {
+      flex: 1;
+      padding-bottom: 24px;
     }
 
     .header {
@@ -30,16 +58,16 @@
       padding: 20px 18px 26px;
       border-bottom: 2px solid rgba(56, 189, 248, 0.55);
       border-radius: 0 0 50% 50% / 0 0 28px 28px;
-      background: radial-gradient(circle at 50% 0%, #102447 0%, #080f1e 75%);
-      margin-bottom: 20px;
+      background: var(--header-bg);
+      margin-bottom: 8px;
     }
     .icon-btn {
       width: 44px;
       height: 44px;
       border-radius: 50%;
-      border: 1px solid #2b3f66;
-      background: rgba(17, 28, 51, 0.85);
-      color: #fff;
+      border: 1px solid var(--icon-border);
+      background: var(--icon-bg);
+      color: var(--text);
       font-size: 1.2rem;
       display: flex;
       align-items: center;
@@ -51,14 +79,38 @@
       font-size: 1.65rem;
       font-weight: 800;
       letter-spacing: 0.5px;
-      color: #fff;
+      color: var(--text);
       cursor: pointer;
     }
+
+    /* زر الوضع الليلي / النهاري في المكان رقم 1 */
+    .theme-row {
+      max-width: 600px;
+      margin: 0 auto 10px;
+      padding: 0 18px;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .theme-toggle {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.2s;
+    }
+    .theme-toggle:hover { border-color: var(--accent); }
 
     .search-wrap {
       display: none;
       max-width: 600px;
-      margin: 0 auto 16px;
+      margin: 0 auto 14px;
       padding: 0 16px;
     }
     .search-wrap.open { display: block; }
@@ -68,7 +120,7 @@
       border-radius: 14px;
       border: 1px solid var(--border);
       background: var(--surface);
-      color: #fff;
+      color: var(--text);
       font-size: 0.95rem;
       outline: none;
     }
@@ -83,8 +135,8 @@
       padding: 0 16px;
     }
     .tab-btn {
-      background: #1a243b;
-      color: #cbd5e1;
+      background: var(--tab-bg);
+      color: var(--tab-text);
       border: none;
       border-radius: 14px;
       padding: 12px 6px;
@@ -96,7 +148,7 @@
     }
     .tab-btn.active {
       background: var(--accent);
-      color: #080f1e;
+      color: #ffffff;
     }
 
     .brands-wrap {
@@ -115,17 +167,17 @@
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
       max-width: 68%;
-      margin: 0 auto 20px;
+      margin: 0 auto 16px;
     }
     .brand-card {
       background: var(--surface);
-      border: 1px solid #1e2d4a;
+      border: 1px solid var(--border);
       border-radius: 16px;
       height: 92px;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #fff;
+      color: var(--text);
       font-size: 0.95rem;
       font-weight: 800;
       letter-spacing: 0.5px;
@@ -154,7 +206,7 @@
     .back-btn {
       background: var(--surface);
       border: 1px solid var(--border);
-      color: #fff;
+      color: var(--text);
       padding: 6px 14px;
       border-radius: 10px;
       cursor: pointer;
@@ -191,7 +243,7 @@
     .phone-card h3 {
       font-size: 0.88rem;
       margin-bottom: 4px;
-      color: #fff;
+      color: var(--text);
       line-height: 1.3;
     }
     .phone-year {
@@ -204,7 +256,7 @@
       margin-top: auto;
       display: inline-block;
       padding: 6px 12px;
-      background: #1a2a4a;
+      background: var(--tab-bg);
       color: var(--accent);
       border-radius: 8px;
       font-size: 0.78rem;
@@ -221,64 +273,110 @@
       border-radius: 16px;
       color: var(--muted);
     }
+
+    /* شريط اللغات الصغير والواضح في الأسفل */
+    .lang-footer {
+      text-align: center;
+      padding: 18px 16px 26px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      letter-spacing: 0.3px;
+    }
+    .lang-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 2px 4px;
+      transition: color 0.2s;
+    }
+    .lang-btn:hover,
+    .lang-btn.active {
+      color: var(--accent);
+    }
+    .lang-dot {
+      margin: 0 6px;
+      opacity: 0.6;
+    }
   </style>
 </head>
 <body>
 
-  <header class="header">
-    <button class="icon-btn" id="menuBtn" title="Menu">☰</button>
-    <div class="logo" id="logoBtn">PhonesInof</div>
-    <button class="icon-btn" id="searchToggleBtn" title="Search">🔍</button>
-  </header>
+  <div class="main-content">
+    <header class="header">
+      <button class="icon-btn" id="menuBtn" title="Menu">☰</button>
+      <div class="logo" id="logoBtn">Phonesinfo</div>
+      <button class="icon-btn" id="searchToggleBtn" title="Search">🔍</button>
+    </header>
 
-  <div class="search-wrap" id="searchWrap">
-    <input type="text" id="searchInput" placeholder="Search phone model (e.g. S24, iPhone 15, Oppo)..." />
-  </div>
-
-  <div class="tabs">
-    <button class="tab-btn" data-tab="news">NEWS</button>
-    <button class="tab-btn active" data-tab="home">HOME</button>
-    <button class="tab-btn" data-tab="compare">COMPARE</button>
-  </div>
-
-  <section id="homeSection">
-    <div class="brands-wrap" id="brandsSection">
-      <div class="brands-row-3">
-        <button class="brand-card" data-brand="SAMSUNG">SAMSUNG</button>
-        <button class="brand-card" data-brand="APPLE">APPLE</button>
-        <button class="brand-card" data-brand="HUAWEI">HUAWEI</button>
-      </div>
-      <div class="brands-row-3">
-        <button class="brand-card" data-brand="XIAOMI">XIAOMI</button>
-        <button class="brand-card" data-brand="SONY">SONY</button>
-        <button class="brand-card" data-brand="HONOR">HONOR</button>
-      </div>
-      <div class="brands-row-3">
-        <button class="brand-card" data-brand="ONEPLUS">ONEPLUS</button>
-        <button class="brand-card" data-brand="MOTOROLA">MOTOROLA</button>
-        <button class="brand-card" data-brand="OPPO">OPPO</button>
-      </div>
-      <div class="brands-row-2">
-        <button class="brand-card" data-brand="GOOGLE">GOOGLE</button>
-        <button class="brand-card" data-brand="VIVO">VIVO</button>
-      </div>
+    <!-- زر الوضع الليلي / النهاري -->
+    <div class="theme-row">
+      <button class="theme-toggle" id="themeBtn" aria-label="Toggle Theme">
+        <span id="themeIcon">☀️</span>
+        <span id="themeLabel">Light</span>
+      </button>
     </div>
 
-    <div class="results-bar" id="resultsBar" style="display:none;">
-      <span id="statusText">Loading...</span>
-      <button class="back-btn" id="backToBrands">← All Brands</button>
+    <div class="search-wrap" id="searchWrap">
+      <input type="text" id="searchInput" placeholder="Search phone model (e.g. S24, iPhone 15, Oppo)..." />
     </div>
 
-    <div class="phones-grid" id="phonesContainer"></div>
-  </section>
+    <div class="tabs">
+      <button class="tab-btn" data-tab="news" id="tabNews">NEWS</button>
+      <button class="tab-btn active" data-tab="home" id="tabHome">HOME</button>
+      <button class="tab-btn" data-tab="compare" id="tabCompare">COMPARE</button>
+    </div>
 
-  <section id="newsSection" style="display:none;">
-    <div class="placeholder-box">Latest smartphone news (Coming soon).</div>
-  </section>
+    <section id="homeSection">
+      <div class="brands-wrap" id="brandsSection">
+        <div class="brands-row-3">
+          <button class="brand-card" data-brand="SAMSUNG">SAMSUNG</button>
+          <button class="brand-card" data-brand="APPLE">APPLE</button>
+          <button class="brand-card" data-brand="HUAWEI">HUAWEI</button>
+        </div>
+        <div class="brands-row-3">
+          <button class="brand-card" data-brand="XIAOMI">XIAOMI</button>
+          <button class="brand-card" data-brand="SONY">SONY</button>
+          <button class="brand-card" data-brand="HONOR">HONOR</button>
+        </div>
+        <div class="brands-row-3">
+          <button class="brand-card" data-brand="ONEPLUS">ONEPLUS</button>
+          <button class="brand-card" data-brand="MOTOROLA">MOTOROLA</button>
+          <button class="brand-card" data-brand="OPPO">OPPO</button>
+        </div>
+        <div class="brands-row-2">
+          <button class="brand-card" data-brand="GOOGLE">GOOGLE</button>
+          <button class="brand-card" data-brand="VIVO">VIVO</button>
+        </div>
+      </div>
 
-  <section id="compareSection" style="display:none;">
-    <div class="placeholder-box">Compare tool (Coming soon).</div>
-  </section>
+      <div class="results-bar" id="resultsBar" style="display:none;">
+        <span id="statusText">Loading...</span>
+        <button class="back-btn" id="backToBrands">← All Brands</button>
+      </div>
+
+      <div class="phones-grid" id="phonesContainer"></div>
+    </section>
+
+    <section id="newsSection" style="display:none;">
+      <div class="placeholder-box" id="newsPlaceholder">Latest smartphone news (Coming soon).</div>
+    </section>
+
+    <section id="compareSection" style="display:none;">
+      <div class="placeholder-box" id="comparePlaceholder">Compare tool (Coming soon).</div>
+    </section>
+  </div>
+
+  <!-- شريط اللغات في الأسفل -->
+  <footer class="lang-footer">
+    <button class="lang-btn active" data-lang="en">English</button>
+    <span class="lang-dot">.</span>
+    <button class="lang-btn" data-lang="ar">Arab</button>
+    <span class="lang-dot">.</span>
+    <button class="lang-btn" data-lang="es">Español</button>
+  </footer>
 
   <script>
     const ALLOWED_BRANDS = [
@@ -286,6 +384,62 @@
       'HONOR', 'ONEPLUS', 'MOTOROLA', 'OPPO', 'GOOGLE', 'VIVO'
     ];
 
+    const I18N = {
+      en: {
+        dir: 'ltr',
+        news: 'NEWS',
+        home: 'HOME',
+        compare: 'COMPARE',
+        searchPlaceholder: 'Search phone model (e.g. S24, iPhone 15, Oppo)...',
+        back: '← All Brands',
+        loading: 'Loading database...',
+        phones: 'phones',
+        search: 'Search',
+        noPhones: 'No phones found.',
+        viewSpecs: 'View Specs',
+        newsSoon: 'Latest smartphone news (Coming soon).',
+        compareSoon: 'Compare tool (Coming soon).',
+        light: 'Light',
+        dark: 'Dark'
+      },
+      ar: {
+        dir: 'rtl',
+        news: 'الأخبار',
+        home: 'الرئيسية',
+        compare: 'مقارنة',
+        searchPlaceholder: 'ابحث عن هاتف (مثال: S24, iPhone 15, Oppo)...',
+        back: 'كل الشركات ←',
+        loading: 'جاري تحميل البيانات...',
+        phones: 'هاتف',
+        search: 'البحث',
+        noPhones: 'لا توجد هواتف مطابقة.',
+        viewSpecs: 'المواصفات',
+        newsSoon: 'أحدث أخبار الهواتف (قريباً).',
+        compareSoon: 'أداة المقارنة (قريباً).',
+        light: 'نهاري',
+        dark: 'ليلي'
+      },
+      es: {
+        dir: 'ltr',
+        news: 'NOTICIAS',
+        home: 'INICIO',
+        compare: 'COMPARAR',
+        searchPlaceholder: 'Buscar modelo (ej. S24, iPhone 15, Oppo)...',
+        back: '← Marcas',
+        loading: 'Cargando base de datos...',
+        phones: 'teléfonos',
+        search: 'Buscar',
+        noPhones: 'No se encontraron teléfonos.',
+        viewSpecs: 'Ver ficha',
+        newsSoon: 'Últimas noticias de móviles (Próximamente).',
+        compareSoon: 'Herramienta de comparación (Próximamente).',
+        light: 'Claro',
+        dark: 'Oscuro'
+      }
+    };
+
+    let currentLang = localStorage.getItem('phonesinfo_lang') || 'en';
+    let currentTheme = localStorage.getItem('phonesinfo_theme') || 'dark';
     let allPhones = [];
     let selectedBrand = null;
     let dataLoaded = false;
@@ -296,136 +450,17 @@
     const statusText = document.getElementById('statusText');
     const searchWrap = document.getElementById('searchWrap');
     const searchInput = document.getElementById('searchInput');
+    const themeBtn = document.getElementById('themeBtn');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeLabel = document.getElementById('themeLabel');
 
-    document.getElementById('searchToggleBtn').onclick = () => {
-      searchWrap.classList.toggle('open');
-      if (searchWrap.classList.contains('open')) searchInput.focus();
-    };
-
-    function showHomeBrands() {
-      selectedBrand = null;
-      searchInput.value = '';
-      brandsSection.style.display = 'block';
-      resultsBar.style.display = 'none';
-      phonesContainer.innerHTML = '';
-      document.querySelectorAll('.brand-card').forEach(b => b.classList.remove('active'));
-    }
-    document.getElementById('backToBrands').onclick = showHomeBrands;
-    document.getElementById('logoBtn').onclick = showHomeBrands;
-    document.getElementById('menuBtn').onclick = showHomeBrands;
-
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.onclick = () => {
-        document.querySelectorAll('.tab-btn').forEach(t => t.classList.remove('active'));
-        btn.classList.add('active');
-        const tab = btn.dataset.tab;
-        document.getElementById('homeSection').style.display = tab === 'home' ? 'block' : 'none';
-        document.getElementById('newsSection').style.display = tab === 'news' ? 'block' : 'none';
-        document.getElementById('compareSection').style.display = tab === 'compare' ? 'block' : 'none';
-      };
-    });
-
-    document.querySelectorAll('.brand-card').forEach(card => {
-      card.onclick = () => {
-        selectedBrand = card.dataset.brand;
-        document.querySelectorAll('.brand-card').forEach(b => b.classList.remove('active'));
-        card.classList.add('active');
-        brandsSection.style.display = 'none';
-        resultsBar.style.display = 'flex';
-        renderPhones();
-      };
-    });
-
-    searchInput.addEventListener('input', () => {
-      if (searchInput.value.trim().length > 0) {
-        brandsSection.style.display = 'none';
-        resultsBar.style.display = 'flex';
-      } else if (!selectedBrand) {
-        showHomeBrands();
-        return;
-      }
-      renderPhones();
-    });
-
-    function extractYear(modelName) {
-      const m = (modelName || '').match(/\b(201[89]|202[0-7])\b/);
-      return m ? parseInt(m[1], 10) : null;
-    }
-
-    function renderPhones() {
-      if (!dataLoaded) {
-        statusText.textContent = 'Loading database...';
-        return;
-      }
-      const q = searchInput.value.trim().toLowerCase();
-      const filtered = allPhones.filter(p => {
-        const matchBrand = !selectedBrand || p.brand === selectedBrand;
-        const matchQ = !q || p.model.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q);
-        return matchBrand && matchQ;
-      });
-
-      statusText.textContent = `${selectedBrand || 'Search'}: ${filtered.length} phones`;
-      phonesContainer.innerHTML = '';
-
-      if (filtered.length === 0) {
-        phonesContainer.innerHTML = `<div class="placeholder-box" style="grid-column:1/-1;">No phones found.</div>`;
-        return;
-      }
-
-      filtered.slice(0, 120).forEach(p => {
-        const el = document.createElement('div');
-        el.className = 'phone-card';
-        el.innerHTML = `
-          ${p.image ? `<img src="${p.image}" alt="${p.model}" loading="lazy" />` : ''}
-          <h3>${p.model}</h3>
-          <div class="phone-year">${p.brand}${p.year ? ' • ' + p.year : ''}</div>
-          ${p.url ? `<a class="specs-link" href="${p.url}" target="_blank" rel="noopener">View Specs</a>` : ''}
-        `;
-        phonesContainer.appendChild(el);
-      });
-    }
-
-    // قراءة ملف phpMyAdmin JSON بشكل صحيح
-    fetch('devices.json')
-      .then(r => {
-        if (!r.ok) throw new Error('devices.json not found');
-        return r.json();
-      })
-      .then(raw => {
-        // استخراج مصفوفة الأجهزة من العنصر الذي نوعه table
-        let rows = [];
-        if (Array.isArray(raw)) {
-          const tableObj = raw.find(item => item && item.type === 'table' && Array.isArray(item.data));
-          rows = tableObj ? tableObj.data : raw;
-        } else if (raw && Array.isArray(raw.data)) {
-          rows = raw.data;
-        }
-
-        allPhones = rows.map(d => {
-          const brand = (d.brand || '').toString().trim().toUpperCase();
-          if (!ALLOWED_BRANDS.includes(brand)) return null;
-
-          const model = (d.model || '').toString().trim();
-          const year = extractYear(model);
-          // إذا كان اسم الهاتف يحتوي على سنة قديمة قبل 2018 نستبعده
-          const oldYear = model.match(/\b(19\d\d|200\d|201[0-7])\b/);
-          if (oldYear) return null;
-
-          return {
-            brand,
-            model,
-            year,
-            image: d.model_image || '',
-            url: d.model_url || ''
-          };
-        }).filter(Boolean);
-
-        dataLoaded = true;
-        if (selectedBrand || searchInput.value.trim()) renderPhones();
-      })
-      .catch(err => {
-        statusText.textContent = 'Error: ' + err.message;
-      });
-  </script>
-</body>
-</html>
+    function applyTheme(theme) {
+      currentTheme = theme;
+      document.body.classList.toggle('light', theme === 'light');
+      localStorage.setItem('phonesinfo_theme', theme);
+      const t = I18N[currentLang];
+      if (theme === 'light') {
+        themeIcon.textContent = '🌙';
+        themeLabel.textContent = t.dark;
+      } else {
+        themeIcon.textContent = '☀️';
