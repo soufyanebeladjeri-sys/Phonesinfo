@@ -627,6 +627,7 @@
     function showHomeBrands() {
       selectedBrand = null;
         localStorage.removeItem('selectedBrand');
+document.body.classList.remove('phones-view');
 
       searchInput.value = '';
       brandsSection.style.display = 'block';
