@@ -459,12 +459,13 @@
       document.body.classList.toggle('light', theme === 'light');
       localStorage.setItem('phonesinfo_theme', theme);
       const t = I18N[currentLang];
-      if (theme === 'light') {
-        themeIcon.textContent = '🌙';
-        themeLabel.textContent = t.dark;
-      } else {
+            if (theme === 'light') {
         themeIcon.textContent = '☀️';
         themeLabel.textContent = t.light;
+      } else {
+        themeIcon.textContent = '🌙';
+        themeLabel.textContent = t.dark;
+
       }
     }
 
