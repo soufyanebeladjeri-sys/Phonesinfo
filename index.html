@@ -626,7 +626,6 @@
         document.getElementById('newsSection').style.display = tab === 'news' ? 'block' : 'none';
         document.getElementById('compareSection').style.display = tab === 'compare' ? 'block' : 'none';
               localStorage.setItem('activeTab', tab);
-      if (tab === 'news') loadDailyNews();
 
       };
     });
@@ -690,7 +689,8 @@
           ${p.image ? `<img src="${p.image}" alt="${p.model}" loading="lazy" />` : ''}
           <h3>${p.model}</h3>
           <div class="phone-year">${p.brand}${p.year ? ' • ' + p.year : ''}</div>
-          ${p.url ? `<a class="specs-link" h...
+                <a class="specs-link" href="phone.html?model=${encodeURIComponent(p.model)}">View Specs</a>
+
 
 
         `;
@@ -789,45 +789,6 @@
       const brandCard = document.querySelector(`.brand-card[data-brand="${savedBrand}"]`);
       if (brandCard) brandCard.click();
     }
-// جلب أخبار الهواتف اليومية تلقائياً داخل newsSection
-async function loadDailyNews() {
-  const newsSection = document.getElementById('newsSection');
-  if (!newsSection) return;
-
-  newsSection.innerHTML = `<p style="text-align:center; opacity:0.7; padding:20px;">جاري تحميل آخر الأخبار...</p>`;
-
-  const rssUrl = encodeURIComponent('https://www.gsmarena.com/rss-news-reviews.php3');
-  const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${rssUrl}`;
-
-  try {
-    const res = await fetch(apiUrl);
-    const data = await res.json();
-
-    if (!data.items || !data.items.length) throw new Error('No news');
-
-    newsSection.innerHTML = `
-      <h2 style="margin-bottom: 14px; font-size: 18px;">📰 أخبار الهواتف اليومية</h2>
-      <div class="phones-grid">
-        ${data.items.slice(0, 12).map(item => {
-          const img = item.thumbnail || item.enclosure?.link || '';
-          const date = item.pubDate ? item.pubDate.split(' ')[0] : '';
-          return `
-            <div class="phone-card" style="display:flex; flex-direction:column; justify-content:space-between;">
-              <div>
-                ${img ? `<img src="${img}" alt="${item.title}" loading="lazy" style="width:100%; border-radius:8px; margin-bottom:8px;">` : ''}
-                <h3 style="font-size:13px; line-height:1.4; margin-bottom:6px;">${item.title}</h3>
-                <div class="phone-year" style="margin-bottom:8px;">${date}</div>
-              </div>
-              <a class="specs-link" href="${item.link}" target="_blank" rel="noopener">اقرأ المزيد</a>
-            </div>
-          `;
-        }).join('')}
-      </div>
-    `;
-  } catch (err) {
-    newsSection.innerHTML = `<p style="text-align:center; opacity:0.7; padding:20px;">تعذّر تحميل الأخبار حالياً، حاول مرة أخرى لاحقاً.</p>`;
-  }
-}
 
   </script>
 </body>
