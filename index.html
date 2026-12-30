@@ -463,18 +463,16 @@
   }
 
   .brand-logo {
-    max-width: 85% !important;
-    max-height: 55% !important;
-    width: auto !important;
+    width: 90% !important;
+    max-width: 95% !important;
+    max-height: 85% !important;
     height: auto !important;
     object-fit: contain !important;
     display: block !important;
     pointer-events: none !important;
+    transform: scale(1.35) !important;
   }
-  .brand-card[data-brand="GOOGLE"] .brand-logo {
-    max-width: 90% !important;
-    max-height: 75% !important;
-  }
+
   /* توحيد عرض مربعي GOOGLE و VIVO مع باقي الشركات */
   .brands-row-2 {
     display: flex !important;
@@ -499,22 +497,7 @@
     flex: none !important;
   }
 
-    width: calc((100% - 24px) / 3) !important;
-    flex: 0 0 calc((100% - 24px) / 3) !important;
-  }
-  .brand-card[data-brand="SAMSUNG"] .brand-logo,
-  .brand-card[data-brand="HONOR"] .brand-logo {
-    max-width: 92% !important;
-    max-height: 70% !important;
-  }
-  /* تكبير شعاري SAMSUNG و HONOR ليطابقا باقي الشعارات */
-  .brand-card[data-brand="SAMSUNG"] .brand-logo,
-  .brand-card[data-brand="HONOR"] .brand-logo {
-    width: 90% !important;
-    max-width: 95% !important;
-    max-height: 85% !important;
-    transform: scale(1.35) !important;
-  }
+    
 
   </style>
 </head>
