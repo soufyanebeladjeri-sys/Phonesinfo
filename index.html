@@ -643,6 +643,9 @@
         document.getElementById('newsSection').style.display = tab === 'news' ? 'block' : 'none';
         document.getElementById('compareSection').style.display = tab === 'compare' ? 'block' : 'none';
               localStorage.setItem('activeTab', tab);
+    if (tab === 'home') {
+      showHomeBrands();
+    }
 
       };
     });
