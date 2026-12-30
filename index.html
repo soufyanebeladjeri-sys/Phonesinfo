@@ -690,7 +690,8 @@
           ${p.image ? `<img src="${p.image}" alt="${p.model}" loading="lazy" />` : ''}
           <h3>${p.model}</h3>
           <div class="phone-year">${p.brand}${p.year ? ' • ' + p.year : ''}</div>
-          ${p.url ? `<a class="specs-link" href="${p.url}" target="_blank" rel="noopener">${t.viewSpecs || 'View Specs'}</a>` : ''}
+          ${p.url ? `<a class="specs-link" h...
+
 
         `;
         phonesContainer.appendChild(el);
